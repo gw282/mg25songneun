@@ -520,7 +520,7 @@ let qrDone = false;
 function drawQR(){
   if (qrDone) return;
   const el = $('qr');
-  const url = location.href.split('#')[0];
+  const url = 'https://is.gd/sHNbSa';
   try {
     el.innerHTML = '';
     new QRCode(el, { text: url, width: 200, height: 200, colorDark: '#09090b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
