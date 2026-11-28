@@ -334,6 +334,7 @@ if (localDB) {
 }
 CONFIG.QUIZ_PART1 = ESCAPE_QUIZ_URL;
 CONFIG.QUIZ_PART2 = SPEED_QUIZ_URL;
+CONFIG.ROULETTE = CONFIG.ROULETTE || 'https://gw282.github.io/marbleroulette/';
 DATA.roster = DATA.roster.map((person, index) => Array.isArray(person) ? {
   name: person[0], suffix: person[1], team: person[2] || CONFIG.TEAMS[index % CONFIG.TEAMS.length], no: index + 1
 } : person);
