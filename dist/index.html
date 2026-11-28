@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제1회 25사번 동기회 송년회</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style id="app-css">
+:root{--bg:#09090b;--amber:#f59e0b;--coral:#fb7185;--orange:#fb923c}
+html,body{height:100%;background:var(--bg);color:#fafafa;font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+body{background:radial-gradient(900px 500px at 15% -10%,rgba(245,158,11,.18),transparent 60%),radial-gradient(700px 500px at 100% 110%,rgba(251,113,133,.14),transparent 60%),#09090b}
+.glass{backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:1.25rem;box-shadow:0 0 40px rgba(245,158,11,.08)}
+.neon{color:var(--amber);text-shadow:0 0 8px rgba(245,158,11,.8),0 0 28px rgba(245,158,11,.5)}
+.glow{box-shadow:0 0 0 1px rgba(245,158,11,.5),0 0 30px rgba(245,158,11,.35),inset 0 0 30px rgba(245,158,11,.08)}
+.btn{background:linear-gradient(135deg,#f59e0b,#fb923c);color:#1a1000;font-weight:800;border-radius:.9rem;padding:.9rem 1.2rem;box-shadow:0 0 24px rgba(245,158,11,.4);transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-ghost{border:1px solid rgba(245,158,11,.5);color:var(--amber);border-radius:.9rem;padding:.9rem 1.2rem;font-weight:700}
+.tab{display:none}.tab.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes flick{0%,100%{opacity:1}50%{opacity:.82}}
+.flick{animation:flick 3s infinite}
+.nav button{flex:1;padding:.6rem 0 .5rem;font-size:.7rem;color:#a1a1aa;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button .i{font-size:1.35rem}
+.nav-marble{
+  width:1.25rem;
+  height:1.25rem;
+  margin:.15rem 0;
+  border:1px solid #c4b5fd;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 25%,#fff 0%,#ddd6fe 12%,#a78bfa 32%,#6d28d9 65%,#312e81 100%);
+  box-shadow:0 0 .45rem #8b5cf655;
+}
+.nav button.on{color:var(--amber);text-shadow:0 0 12px rgba(245,158,11,.7)}
+.scroll-x{overflow-x:auto}
+input{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);border-radius:.9rem;padding:.9rem 1rem;width:100%;color:#fff;font-size:1rem;outline:none}
+input:focus{border-color:var(--amber);box-shadow:0 0 16px rgba(245,158,11,.35)}
+#qr img,#qr canvas{margin:auto;border-radius:12px;background:#fff;padding:10px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+textarea{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);border-radius:.9rem;padding:.9rem 1rem;width:100%;color:#fff;font-size:.95rem;outline:none}
+textarea:focus{border-color:var(--amber)}
+.event-brand{color:#f5cb76;font-size:clamp(.65rem,2.5vw,.8rem);font-weight:800;letter-spacing:.26em}
+.event-brand::after{content:"";display:block;width:2.5rem;height:1px;margin:.85rem auto;background:#b88137}
+.event-title{font-size:clamp(2.25rem,9vw,3.75rem);font-weight:900;line-height:1.08;letter-spacing:-.055em;color:#fff7e5}
+.event-title span{display:block}
+.event-title .event-edition{margin-bottom:.45em;color:#f5cb76;font-size:.35em;letter-spacing:.06em}
+.event-title .event-title-accent{margin-top:.12em;color:#f9c967;text-shadow:0 0 24px rgba(245,158,11,.26)}
+.home-event-hero{
+  padding:2rem .5rem 1.75rem;
+  background:radial-gradient(ellipse at center,rgba(245,158,11,.16),transparent 72%);
+}
+.home-event-edition{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.65rem;
+  color:#f5cb76;
+  font-size:clamp(.75rem,3.3vw,.95rem);
+  font-weight:800;
+  letter-spacing:.15em;
+}
+.home-event-edition::before,.home-event-edition::after{
+  content:"";
+  width:clamp(.75rem,6vw,2rem);
+  height:1px;
+  background:#b88137;
+}
+.home-event-name{
+  display:block;
+  margin-top:.3rem;
+  color:#ffc95f;
+  font-size:clamp(3.4rem,16vw,5rem);
+  font-weight:900;
+  line-height:1.08;
+  letter-spacing:-.065em;
+  text-shadow:0 0 1.75rem rgba(245,158,11,.45);
+}
+
+/* 휴대폰의 화면 가장자리와 하단 메뉴 공간을 확보한다. */
+#mobile,#admin{
+  padding-inline-start:max(1rem,env(safe-area-inset-left,0px));
+  padding-inline-end:max(1rem,env(safe-area-inset-right,0px));
+  overflow-wrap:anywhere;
+}
+#mobile{padding-bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+#admin{padding-bottom:calc(2rem + env(safe-area-inset-bottom,0px))}
+#bottomnav{
+  padding-inline-start:env(safe-area-inset-left,0px);
+  padding-inline-end:env(safe-area-inset-right,0px);
+}
+#bottomnav button{min-height:3.5rem;font-size:.8rem}
+#mobile button,#mobile summary,#admin button,#admin summary{min-height:44px;touch-action:manipulation}
+#mobile summary,#admin summary{align-content:center}
+#admin input,#admin textarea{min-width:0;font-size:1rem}
+#mobile :is(button,summary,a):focus-visible,#admin :is(button,summary):focus-visible,#bottomnav button:focus-visible{
+  outline:2px solid #f9c967;
+  outline-offset:2px;
+}
+#seating-map{max-width:100%;overscroll-behavior-x:contain}
+@media(max-width:380px){
+  #mobile .tab > .glass:not(details),#admin .glass{padding-inline:1rem}
+  #mobile .tab h2{font-size:1.5rem;line-height:1.25}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<!-- ================= 모바일 뷰 ================= -->
+<main id="mobile" class="max-w-md mx-auto pt-6">
+
+  <!-- 홈 -->
+  <section id="t-home" class="tab on space-y-5">
+    <div class="home-event-hero text-center">
+      <h1>
+        <span class="home-event-edition">제1회 · 25사번 동기회</span>
+        <span class="home-event-name">송년회</span>
+      </h1>
+    </div>
+
+    <div id="checkin-box" class="glass p-5 space-y-3">
+      <div class="font-bold text-lg">🎟️ 체크인</div>
+      <p class="text-sm text-zinc-400">이름을 입력하면 배정된 조를 확인할 수 있어요.</p>
+      <input id="name" placeholder="이름" aria-label="이름" maxlength="12" autocomplete="off" enterkeyhint="go">
+      <button class="btn w-full" onclick="doCheckin()">체크인하기</button>
+      <div id="err" class="text-rose-400 text-sm hidden"></div>
+    </div>
+
+    <div id="ticket-box" class="hidden"></div>
+
+    <details class="glass px-2 py-4">
+      <summary class="cursor-pointer px-3 font-bold">🗺️ 자리 배치도 보기</summary>
+      <div id="seating-map" class="mt-3 overflow-x-auto rounded-xl" tabindex="0" role="region" aria-label="골든너겟 자리 배치도">
+        <img src="golden-nugget-seating.png" alt="골든너겟 매장 배치도. 1~8조 테이블과 입구, 스크린, 자유석 위치 안내" width="2400" height="1760" class="block h-auto w-full">
+      </div>
+      <button type="button" class="mx-auto mt-3 block rounded-lg border border-amber-400 px-4 py-2 text-sm font-bold text-amber-300" aria-controls="seating-map" aria-pressed="false" onclick="toggleSeatingMap(this)">배치도 크게 보기</button>
+      <p id="seating-map-hint" class="mt-2 hidden text-center text-xs text-zinc-300">좌우로 밀어서 배치도를 확인하세요.</p>
+    </details>
+
+    <div class="glass p-5">
+      <h2 class="mb-2 text-lg font-bold">오늘의 일정</h2>
+      <ol class="divide-y divide-white/10 text-sm leading-snug">
+        <li class="flex gap-3 py-3"><span class="w-12 shrink-0 font-semibold text-zinc-300">입장</span><div><span class="font-bold">체크인</span><span class="mt-1 block text-zinc-300">이름 입력 후 내 조와 자리 확인</span></div></li>
+        <li class="flex gap-3 py-3"><time datetime="17:30" class="w-12 shrink-0 font-semibold tabular-nums text-amber-300">17:30</time><div><span class="font-bold">1부 · 넌센스 그림퀴즈 방탈출</span><span class="mt-1 block text-zinc-300">조별 대결 · 퀴즈앤</span></div></li>
+        <li class="flex gap-3 py-3"><time datetime="17:50" class="w-12 shrink-0 font-semibold tabular-nums text-amber-300">17:50</time><div><span class="font-bold">2부 · MG 스피드퀴즈</span><span class="mt-1 block text-zinc-300">개인전 · 퀴즈앤</span></div></li>
+        <li class="flex gap-3 pt-3"><time datetime="19:00" class="w-12 shrink-0 font-semibold tabular-nums text-amber-300">19:00</time><div><span class="font-bold">3부 · 럭키 마블 드로우</span><span class="mt-1 block text-zinc-300">마블 룰렛으로 경품 추첨</span></div></li>
+      </ol>
+    </div>
+    <div class="flex justify-center gap-5 text-xs text-zinc-400">
+      <button class="min-h-11 px-2 underline underline-offset-4" onclick="resetMine()">내 체크인 초기화</button>
+      <button class="min-h-11 px-2 underline underline-offset-4" onclick="showAdmin()">관리자</button>
+    </div>
+  </section>
+
+  <!-- 1부 -->
+  <section id="t-p1" class="tab space-y-4">
+    <div class="text-center pt-2"><div class="text-xs tracking-[.4em] text-amber-500/80">PART 01 · TEAM BATTLE</div>
+      <h2 class="text-3xl font-black neon mt-1">넌센스 그림퀴즈 방탈출</h2>
+      <time datetime="17:30" class="mt-2 block text-sm font-semibold text-amber-300">오후 5:30 시작</time>
+    </div>
+    <img src="mg-escape-quiz-banner.png" alt="MG 넌센스 그림퀴즈 방탈출 배너" class="w-full rounded-2xl shadow-lg">
+    <div class="glass glow p-6 text-center space-y-3">
+      <div class="text-6xl">🔐</div>
+      <div class="text-xl font-extrabold">기발한 상상력과 팀워크를<br>시험하는 단계별 미션!</div>
+      <p class="text-sm text-zinc-400">정답을 맞혀야 다음 문제가 열립니다.<br>가장 먼저 모든 관문을 통과하세요!</p>
+      <p class="text-sm font-bold text-amber-300">우승조 구슬 1개씩 추가!</p>
+      <div id="p1-team" class="inline-block px-4 py-1 rounded-full bg-amber-500/15 text-amber-400 text-sm font-bold"></div>
+    </div>
+    <button class="btn w-full text-lg" onclick="openLink(CONFIG.QUIZ_PART1)">퀴즈앤 입장하기 🚪</button>
+  </section>
+
+  <!-- 2부 -->
+  <section id="t-p2" class="tab space-y-4">
+    <div class="text-center pt-2">
+      <div class="text-xs tracking-[.4em] text-amber-500/80">PART 02 · SOLO</div>
+      <h2 class="text-3xl font-black neon mt-1">MG 스피드퀴즈</h2>
+      <time datetime="17:50" class="mt-2 block text-sm font-semibold text-amber-300">오후 5:50 시작</time>
+    </div>
+    <img src="mg-speed-quiz-banner.png" alt="MG 스피드퀴즈" class="w-full rounded-2xl shadow-lg">
+    <div class="glass glow p-6 text-center space-y-3">
+      <div class="text-6xl">⚡</div>
+      <div class="text-xl font-extrabold">손가락 속도와 두뇌를<br>극한으로 시험하는 개인전!</div>
+      <p class="text-sm text-zinc-400">빠르고 정확하게. 단 한 번의 터치가 순위를 가릅니다.</p>
+      <p class="text-sm font-bold text-amber-300">우승자 5등까지 구슬 1개씩 추가!</p>
+    </div>
+    <p class="text-center text-sm text-zinc-400">진행자가 안내하는 PIN을 입력해 참여하세요.</p>
+    <button class="btn w-full text-lg" onclick="openLink(CONFIG.QUIZ_PART2)">퀴즈앤 PIN 입력하기 ⚡</button>
+  </section>
+
+  <!-- 3부 -->
+  <section id="t-p3" class="tab space-y-4">
+    <div class="text-center pt-2"><div class="text-xs tracking-[.4em] text-amber-500/80">PART 03 · LUCKY DRAW</div>
+      <h2 class="text-3xl font-black neon mt-1">럭키 마블 드로우</h2>
+      <time datetime="19:00" class="mt-2 block text-sm font-semibold text-amber-300">오후 7:00 시작</time>
+    </div>
+    <img src="lucky-marble-draw-poster.png" alt="럭키 마블 드로우 게임쇼 포스터" class="w-full rounded-2xl shadow-lg">
+    <div class="glass glow p-6 text-center space-y-3">
+      <p class="text-lg font-extrabold">행운의 구슬이 운명을 결정하는 럭키 마블 드로우!</p>
+      <p class="text-sm text-zinc-300">누가 마지막까지 살아남을 것인가?<br>예측할 수 없는 추첨, 끝까지 놓칠 수 없는 긴장감!</p>
+      <p class="text-sm font-bold text-amber-300">마지막으로 추첨되는 10명에게 특별 상품 증정!</p>
+      <p class="text-sm text-zinc-300">1등 1명 · 2등 4명 · 3등 5명</p>
+    </div>
+  </section>
+</main>
+
+<nav id="bottomnav" class="nav fixed bottom-0 inset-x-0 z-40 bg-black/80 backdrop-blur-xl border-t border-white/10" style="padding-bottom:env(safe-area-inset-bottom,0px)">
+  <div class="max-w-md mx-auto flex">
+    <button data-t="home" class="on" onclick="goTab('home')"><span class="i">🏠</span>홈</button>
+    <button data-t="p1" onclick="goTab('p1')"><span class="i">🔐</span>1부</button>
+    <button data-t="p2" onclick="goTab('p2')"><span class="i">⚡</span>2부</button>
+    <button data-t="p3" onclick="goTab('p3')"><span class="nav-marble" aria-hidden="true"></span>3부</button>
+  </div>
+</nav>
+
+<!-- ================= 키오스크 뷰 ================= -->
+<main id="kiosk" class="hidden pt-14 min-h-screen flex justify-center">
+  <div class="w-full max-w-[560px] px-6 py-8 flex flex-col items-center text-center gap-7" style="min-height:calc(100vh - 56px)">
+    <div>
+      <div class="event-brand">GOLDEN NUGGET PUB</div>
+      <h1 class="event-title"><span class="event-edition">제1회</span> <span>25사번 동기회</span> <span class="event-title-accent">송년회</span></h1>
+    </div>
+
+    <div class="glass glow p-6 w-full max-w-[380px]">
+      <div id="qr" class="mx-auto w-[220px] h-[220px] flex items-center justify-center text-zinc-400 text-sm">QR 생성 중…</div>
+      <div class="mt-4 font-extrabold text-xl neon">SCAN &amp; CHECK-IN</div>
+      <div class="text-xs text-zinc-500 mt-1">스마트폰 카메라로 스캔하세요</div>
+    </div>
+
+    <div class="w-full grid grid-cols-3 gap-3">
+      <div class="glass p-4"><div class="text-3xl">📷</div><div class="font-bold mt-1 text-sm">STEP 1</div><div class="text-xs text-zinc-400">QR 스캔</div></div>
+      <div class="glass p-4"><div class="text-3xl">✍️</div><div class="font-bold mt-1 text-sm">STEP 2</div><div class="text-xs text-zinc-400">이름 입력</div></div>
+      <div class="glass p-4"><div class="text-3xl">🎫</div><div class="font-bold mt-1 text-sm">STEP 3</div><div class="text-xs text-zinc-400">배정된 조 확인</div></div>
+    </div>
+
+    <div class="glass p-5 w-full">
+      <div class="font-bold mb-3 text-left">🗺️ 골든너겟 매장 안내</div>
+      <img src="golden-nugget-seating.png" alt="골든너겟 매장 배치도. 1~8조 테이블과 입구, 스크린, 자유석 위치 안내" width="2400" height="1760" class="w-full h-auto rounded-xl">
+    </div>
+    <button class="btn-ghost text-sm" onclick="setView('mobile')">키오스크 닫기</button>
+  </div>
+</main>
+
+<!-- ================= 관리자 ================= -->
+<main id="admin" class="hidden max-w-md mx-auto pt-6 space-y-4">
+  <div class="flex items-center justify-between">
+    <h2 class="text-2xl font-black neon">🔧 관리자</h2>
+    <button class="btn-ghost text-sm" style="padding:.5rem .9rem" onclick="setView('mobile')">← 돌아가기</button>
+  </div>
+  <p class="text-xs text-amber-400/80">명단 수정과 도착 기록은 이 브라우저에 저장됩니다.</p>
+  <div id="adm-body" class="hidden space-y-4">
+    <button class="btn-ghost w-full" onclick="setView('kiosk')">🖥️ 스탠바이미 키오스크 뷰 열기</button>
+    <div class="glass p-5 space-y-3">
+      <div class="font-bold">🔗 링크 설정</div>
+      <input id="a-q1" readonly aria-label="1부 넌센스 그림퀴즈 방탈출 URL">
+      <input id="a-q2" readonly aria-label="2부 MG 스피드퀴즈 URL">
+      <input id="a-rl" placeholder="3부 마블 룰렛 URL"><button type="button" class="btn-ghost w-full" onclick="saveRouletteLink()">룰렛 링크 저장</button>
+      <button class="btn-ghost w-full" onclick="openLink($('a-rl').value.trim() || DEFAULT_ROULETTE_URL)">마블 룰렛 열기 🎰</button>
+    </div>
+    <details class="glass p-5 space-y-3">
+      <summary class="cursor-pointer font-bold">👥 참석자 명단 <span class="text-xs text-zinc-400">(<span id="a-count">0</span>)</span></summary>
+      <details class="text-sm">
+        <summary class="cursor-pointer text-zinc-300">명단 일괄 입력 또는 교체</summary>
+        <textarea id="a-names" class="mt-2" rows="6" placeholder="홍길동, 123, 7&#10;김철수, 456, 2&#10;..."></textarea>
+        <button class="btn-ghost w-full mt-2" onclick="genRoster()">명단 등록</button>
+      </details>
+      <div id="a-roster" class="space-y-2"></div>
+      <button class="w-full py-3 rounded-xl border border-rose-400/50 text-rose-300 font-bold text-sm" onclick="resetCheckins()">체크인·도착 기록 초기화</button>
+    </details>
+    <div class="glass p-5 space-y-3">
+      <label for="a-marble-names" class="block font-bold">마블 추첨용 명단</label>
+      <label class="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-zinc-300">
+        <input id="a-marble-arrived" type="checkbox" class="w-4" onchange="renderMarbleNames()">
+        도착한 사람만
+      </label>
+      <textarea id="a-marble-names" rows="4" readonly placeholder="추첨 대상이 없어요"></textarea>
+      <button type="button" class="btn-ghost w-full" onclick="copyMarbleNames()">📋 추첨 데이터 복사</button>
+    </div>
+  </div>
+</main>
+
+<!-- 체크인 팝업 -->
+<div id="modal" class="hidden fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm flex items-center justify-center p-6" onclick="closeModal()">
+  <div class="glass glow p-7 text-center w-full max-w-sm" style="animation:pop .5s cubic-bezier(.2,.9,.3,1.2)" onclick="event.stopPropagation()">
+    <div class="text-5xl">🎉</div>
+    <div class="mt-2 text-zinc-300" id="m-name"></div>
+    <div class="text-xs tracking-[.3em] text-amber-500/80 mt-4">YOUR TABLE</div>
+    <div class="neon font-black text-6xl" id="m-team"></div>
+    <button class="btn w-full mt-6" onclick="closeModal()">확인했어요!</button>
+  </div>
+</div>
+
+<div id="toast" class="hidden fixed bottom-24 inset-x-0 z-[95] mx-auto w-fit max-w-[90%] px-4 py-2 rounded-full bg-zinc-800 border border-white/10 text-sm"></div>
+
+<script id="gn-data" type="application/json">
+{"rosterVersion":"eight-groups","links":{},"roster":[
+  ["강태안","029","7"],["강혜원","030","8"],["구민지","033","5"],["김덕한","034","7"],["김도희","035","1"],
+  ["김세린","037","3"],["김세은","038","2"],["김연희","039","5"],["김예솔","040","7"],["김용권","041","6"],
+  ["김진현","044","2"],["김태원","046","1"],["김태현","047","1"],["김현수","048","3"],["김현준","049","5"],
+  ["김형균","050","5"],["류현승","051","6"],["문승주","052","6"],["박정민(남)","056","7"],["박정민(여)","057","8"],
+  ["변찬현","063","5"],["선가연","065","7"],["신명권","067","4"],["심주현","109","1"],["안범진","068","8"],
+  ["양희연","070","7"],["엄태영","071","4"],["오석훈","072","7"],["오정수","074","3"],["오현석","075","7"],
+  ["오화랑","076","1"],["원태연","077","5"],["유석현","078","5"],["유수민","079","6"],["유우석","080","6"],
+  ["이경의","081","6"],["이기웅","082","3"],["이기준","083","2"],["이민석","085","6"],["이병민","086","1"],
+  ["이석민","087","8"],["이승호","089","1"],["이정우","090","2"],["이지혜","091","5"],["임정현","092","5"],
+  ["장정호","093","5"],["전서현","094","3"],["전찬혁","095","6"],["정여진","097","3"],["정연희","098","2"],
+  ["정진우","100","4"],["차명진","102","4"],["차민서","103","2"],["최은빈","107","1"],["현민수","108","4"],
+  ["박상학","053","4"]
+]}
+</script>
+<script>
+/* ====== 설정: 행사 전에 링크를 교체하세요 ====== */
+const ESCAPE_QUIZ_URL = 'https://quizn.show/pbd/info/board/1290996';
+const SPEED_QUIZ_URL = 'https://www.quizn.show/quz/pin/gamePinForm.do';
+const CONFIG = {
+  ROULETTE: '',   // 3부 마블 룰렛 지정 URL
+  TEAMS: ['1','2','3','4','5','6','7','8'],
+  MAX_NO: 65
+};
+const USED = 'gn25_used';
+const DEFAULT_ROULETTE_URL = 'https://lazygyu.github.io/roulette/';
+let DATA = { links: {}, roster: [], entries: [], admin: null };
+try { DATA = Object.assign(DATA, JSON.parse(document.getElementById('gn-data').textContent)); } catch (e) {}
+Object.assign(CONFIG, DATA.links || {});
+const $ = id => document.getElementById(id);
+const load = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const rosterVersion = DATA.rosterVersion || 'default';
+const KEY = 'gn25_me_' + rosterVersion;
+const ATTENDANCE_KEY = 'gn25_att_' + rosterVersion;
+const localDB = load('gn25_db');
+if (localDB) {
+  if (localDB.rosterVersion === rosterVersion && Array.isArray(localDB.roster) && localDB.roster.length) DATA.roster = localDB.roster;
+  DATA.links = localDB.links || DATA.links || {};
+  Object.assign(CONFIG, DATA.links);
+}
+CONFIG.QUIZ_PART1 = ESCAPE_QUIZ_URL;
+CONFIG.QUIZ_PART2 = SPEED_QUIZ_URL;
+DATA.roster = DATA.roster.map((person, index) => Array.isArray(person) ? {
+  name: person[0], suffix: person[1], team: person[2] || CONFIG.TEAMS[index % CONFIG.TEAMS.length], no: index + 1
+} : person);
+function persistDB(){
+  try { localStorage.setItem('gn25_db', JSON.stringify({ rosterVersion, links: DATA.links, roster: DATA.roster })); return true; }
+  catch (e) { return false; }
+}
+
+let me = load(KEY);
+let adminUnlocked = false;
+
+function setView(v){
+  if (v === 'kiosk' && !adminUnlocked) return;
+  $('admin').classList.add('hidden');
+  $('adm-body').classList.add('hidden');
+  const m = v === 'mobile';
+  if (m) adminUnlocked = false;
+  $('mobile').classList.toggle('hidden', !m);
+  $('bottomnav').classList.toggle('hidden', !m);
+  $('kiosk').classList.toggle('hidden', m);
+  if (!m) drawQR();
+  window.scrollTo(0, 0);
+}
+function toggleSeatingMap(button){
+  const expanded = button.getAttribute('aria-pressed') === 'false';
+  const map = $('seating-map');
+  map.querySelector('img').style.minWidth = expanded ? '720px' : '';
+  if (!expanded) map.scrollLeft = 0;
+  button.setAttribute('aria-pressed', String(expanded));
+  button.textContent = expanded ? '배치도 원래 크기로' : '배치도 크게 보기';
+  $('seating-map-hint').classList.toggle('hidden', !expanded);
+}
+function goTab(t){
+  document.querySelectorAll('.tab').forEach(e => e.classList.toggle('on', e.id === 't-' + t));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  window.scrollTo(0, 0);
+}
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.add('hidden'), 2200);
+}
+function openLink(u){
+  if (!u) { toast('링크가 아직 설정되지 않았어요'); return; }
+  window.open(u, '_blank', 'noopener');
+}
+
+function pickNumber(){
+  const used = load(USED) || [];
+  const pool = [];
+  for (let i = 1; i <= CONFIG.MAX_NO; i++) if (!used.includes(i)) pool.push(i);
+  if (!pool.length) return null;
+  const n = pool[Math.floor(Math.random() * pool.length)];
+  used.push(n); save(USED, used);
+  return n;
+}
+async function doCheckin(gender){
+  const err = $('err');
+  const show = m => { err.textContent = m; err.classList.remove('hidden'); };
+  if (busy) return;
+  const lock = Number(load('gn25_lock') || 0);
+  if (Date.now() < lock) { show('시도가 너무 많아요. ' + Math.ceil((lock - Date.now()) / 1000) + '초 뒤에 다시 해주세요.'); return; }
+  const name = $('name').value.trim();
+  if (!name) { show('이름을 입력해주세요.'); return; }
+  if (!DATA.roster.length) { show('아직 명단이 등록되지 않았어요. 운영진에게 문의해주세요.'); return; }
+  err.classList.add('hidden');
+  busy = true;
+  const matches = DATA.roster.filter(person => {
+    const personName = norm(person.name);
+    const inputName = norm(name);
+    if (gender) return personName === inputName + '(' + gender + ')';
+    return personName === inputName || personName === inputName + '(남)' || personName === inputName + '(여)';
+  });
+  busy = false;
+  if (matches.length > 1) {
+    err.innerHTML = '남/여를 선택해주세요.<div class="flex gap-2 mt-2"><button class="btn-ghost flex-1" onclick="doCheckin(\'남\')">남</button><button class="btn-ghost flex-1" onclick="doCheckin(\'여\')">여</button></div>';
+    err.classList.remove('hidden');
+    return;
+  }
+  const r = matches[0];
+  if (!r) { failed(); show('등록된 이름을 찾지 못했어요. 다시 확인해주세요.'); return; }
+  save('gn25_fail', 0);
+  me = { name: r.name, suffix: r.suffix, team: r.team, no: r.no };
+  save(KEY, me);
+  const arrived = load(ATTENDANCE_KEY) || [];
+  if (!arrived.includes(r.no)) {
+    arrived.push(r.no);
+    save(ATTENDANCE_KEY, arrived);
+  }
+  render();
+  $('m-name').textContent = r.name + '님, 환영합니다!';
+  $('m-team').textContent = r.team + '조';
+  $('modal').classList.remove('hidden');
+  burst();
+}
+async function doCheckinSabun(){
+  const err = $('err');
+  const raw = $('name').value.trim();
+  if (!/^\d{1,10}$/.test(raw)) { err.textContent = '사번을 숫자로 입력해주세요.'; err.classList.remove('hidden'); return; }
+  err.classList.add('hidden');
+  const no = raw, team = CONFIG.TEAMS[Number(raw) % CONFIG.TEAMS.length];
+  me = { name: '', team, no };
+  save(KEY, me);
+  render();
+  $('m-name').textContent = '사번 ' + no + ' 체크인 완료!';
+  $('m-team').textContent = team + '조';
+  $('modal').classList.remove('hidden');
+  burst();
+}
+async function doCheckinOld(sfx){
+  if (busy) return;
+  const lock = Number(load('gn25_lock') || 0);
+  if (Date.now() < lock) { const e = $('err'); e.textContent = '시도가 너무 많아요. ' + Math.ceil((lock - Date.now()) / 1000) + '초 뒤에 다시 해주세요.'; e.classList.remove('hidden'); return; }
+  let name = $('name').value.trim();
+  const err = $('err');
+  if (!name) { err.textContent = '이름을 입력해주세요.'; err.classList.remove('hidden'); return; }
+  err.classList.add('hidden');
+  let no, team;
+  if (CONFIG.API) {
+    busy = true; let r = null; toast('확인 중…');
+    try {
+      const q = sfx ? name + '(' + sfx + ')' : name;
+      r = await (await fetch(CONFIG.API + '?name=' + encodeURIComponent(q))).json();
+    } catch (e) { r = null; } finally { busy = false; }
+    if (!r || r.error) { err.textContent = r && r.error === 'full' ? '번호가 모두 소진되었어요. 운영진에게 문의해주세요.' : '연결에 실패했어요. 잠시 후 다시 시도해주세요.'; err.classList.remove('hidden'); return; }
+    if (r.dup) {
+      err.innerHTML = '동명이인이 있어요. 해당하는 쪽을 선택해주세요.<div class="flex gap-2 mt-2"><button class="btn-ghost flex-1" data-g="남" onclick="doCheckin(this.dataset.g)">남</button><button class="btn-ghost flex-1" data-g="여" onclick="doCheckin(this.dataset.g)">여</button></div>';
+      err.classList.remove('hidden'); return;
+    }
+    no = r.no; team = r.team; name = r.name;
+  } else if (DATA.entries.length) {
+    busy = true; let r;
+    try {
+      r = await lookup(sfx ? name + '(' + sfx + ')' : name);
+      if (!r && !sfx) {
+        const a = await lookup(name + '(남)'), b = await lookup(name + '(여)');
+        if (a && b) {
+          err.innerHTML = '동명이인이 있어요. 해당하는 쪽을 선택해주세요.<div class="flex gap-2 mt-2"><button class="btn-ghost flex-1" data-g="남" onclick="doCheckin(this.dataset.g)">남</button><button class="btn-ghost flex-1" data-g="여" onclick="doCheckin(this.dataset.g)">여</button></div>';
+          err.classList.remove('hidden'); return;
+        }
+        r = a || b;
+      }
+    } finally { busy = false; }
+    if (!r) { failed(); err.textContent = '명단에서 이름을 찾지 못했어요. 운영진에게 문의해주세요.'; err.classList.remove('hidden'); return; }
+    save('gn25_fail', 0); no = r.no; team = r.team; name = r.name;
+  } else { err.textContent = '아직 명단이 등록되지 않았어요. 운영진에게 문의해주세요.'; err.classList.remove('hidden'); return; }
+  if (no === null) { err.textContent = '추첨 번호가 모두 소진되었어요. 운영진에게 문의해주세요.'; err.classList.remove('hidden'); return; }
+  if (!team) team = CONFIG.TEAMS[Math.floor(Math.random() * CONFIG.TEAMS.length)];
+  me = { name, team, no };
+  save(KEY, me);
+  render();
+  $('m-name').textContent = name + '님, 환영합니다!';
+  $('m-team').textContent = team + '조';
+  $('modal').classList.remove('hidden');
+  burst();
+}
+function closeModal(){ $('modal').classList.add('hidden'); }
+function resetMine(){
+  if (!confirm('이 기기의 체크인 정보를 초기화할까요?')) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  me = null; render(); toast('초기화되었어요');
+}
+
+function ticketHTML(){
+  return `<div class="glass glow flex flex-wrap items-center justify-between gap-3 p-5">
+    <div>
+      <div class="text-sm text-zinc-300">체크인 완료</div>
+      <div class="mt-1 text-xl font-bold">${me.name ? esc(me.name) : '25사번'}</div>
+    </div>
+    <div class="rounded-xl bg-amber-500/15 px-4 py-2 text-2xl font-black text-amber-300">${me.team}조</div>
+  </div>`;
+}
+function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function render(){
+  $('checkin-box').classList.toggle('hidden', !!me);
+  const tb = $('ticket-box');
+  tb.classList.toggle('hidden', !me);
+  if (me) tb.innerHTML = ticketHTML();
+  $('p1-team').textContent = me ? '우리 팀 · TABLE ' + me.team + '조' : '체크인 후 테이블이 표시돼요';
+}
+
+/* QR */
+let qrDone = false;
+function drawQR(){
+  if (qrDone) return;
+  const el = $('qr');
+  const url = location.href.split('#')[0];
+  try {
+    el.innerHTML = '';
+    new QRCode(el, { text: url, width: 200, height: 200, colorDark: '#09090b', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+    qrDone = true;
+  } catch (e) { el.textContent = 'QR을 불러오지 못했어요'; }
+}
+
+/* Confetti */
+const cv = $('confetti'), cx = cv.getContext('2d');
+let parts = [], raf = null;
+function fit(){ cv.width = innerWidth; cv.height = innerHeight; }
+addEventListener('resize', fit); fit();
+function burst(){
+  const cols = ['#f59e0b','#fb923c','#fb7185','#fde68a','#ffffff'];
+  for (let i = 0; i < 160; i++) {
+    const a = Math.random() * Math.PI * 2, s = 6 + Math.random() * 10;
+    parts.push({ x: cv.width / 2, y: cv.height * .4, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 6,
+      w: 6 + Math.random() * 6, h: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
+      c: cols[Math.floor(Math.random() * cols.length)], life: 120 + Math.random() * 60 });
+  }
+  if (!raf) loop();
+}
+function loop(){
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts = parts.filter(p => p.life > 0);
+  parts.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += .28; p.vx *= .99; p.r += p.vr; p.life--;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r);
+    cx.globalAlpha = Math.min(1, p.life / 40); cx.fillStyle = p.c;
+    cx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cx.restore();
+  });
+  raf = parts.length ? requestAnimationFrame(loop) : null;
+}
+
+$('name').addEventListener('keydown', e => { if (e.key === 'Enter') doCheckin(); });
+
+/* ====== 관리자 ====== */
+const ADMIN_PASSWORD_HASH = '98e7a6704af0d8f5e65692e3f387fd3098b0fdeb6fc2f9a472deb9b48ec99007';
+async function showAdmin(){
+  const password = prompt('관리자 비밀번호를 입력해주세요.');
+  if (password === null) return;
+  const passwordHash = await hashAdminPassword(password);
+  if (passwordHash !== ADMIN_PASSWORD_HASH) { toast('관리자 비밀번호가 맞지 않아요'); return; }
+  adminUnlocked = true;
+  ['mobile','bottomnav','kiosk'].forEach(i => $(i).classList.add('hidden'));
+  $('admin').classList.remove('hidden');
+  window.scrollTo(0, 0);
+  $('adm-body').classList.remove('hidden');
+  renderAdmin();
+}
+async function hashAdminPassword(password){
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password));
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+function renderAdmin(){
+  $('a-q1').value = CONFIG.QUIZ_PART1 || '';
+  $('a-q2').value = CONFIG.QUIZ_PART2 || '';
+  $('a-rl').value = CONFIG.ROULETTE || '';
+  $('a-names').value = DATA.roster.map(r => [r.name, r.suffix, r.team].join(', ')).join('\n');
+  drawRoster();
+}
+function drawRosterOld(){
+  $('a-count').textContent = DATA.roster.length;
+  if (!DATA.roster.length) { $('a-roster').innerHTML = '<div class="text-sm text-zinc-500">명단 없음 — 지금은 이름만 입력하면 랜덤 배정되는 모드예요.</div>'; return; }
+  $('a-roster').innerHTML = CONFIG.TEAMS.map(t => {
+    const m = DATA.roster.filter(r => r.team === t);
+    return '<div class="rounded-xl bg-white/5 border border-white/10 p-3"><div class="neon font-black">' + t + '조 <span class="text-zinc-500 text-xs font-normal">' + m.length + '명</span></div><div class="text-xs text-zinc-300 mt-1 leading-6">' + m.map(r => esc(r.name) + ' <b class="text-amber-400">' + r.no + '</b>').join(' · ') + '</div></div>';
+  }).join('');
+}
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function assignTeam(roster){
+  const counts = Object.fromEntries(CONFIG.TEAMS.map(team => [team, 0]));
+  roster.forEach(person => { if (counts[person.team] !== undefined) counts[person.team]++; });
+  return CONFIG.TEAMS.reduce((least, team) => counts[team] < counts[least] ? team : least, CONFIG.TEAMS[0]);
+}
+function genRoster(){
+  const lines = $('a-names').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const list = [], bad = [], seen = new Set();
+  for (const ln of lines) {
+    const fields = ln.split(',').map(s => s.trim());
+    if (fields.length < 2 || fields.length > 3 || !fields[0] || !/^\d{3}$/.test(fields[1]) || (fields[2] && !CONFIG.TEAMS.includes(fields[2]))) { bad.push(ln); continue; }
+    const nameKey = norm(fields[0]);
+    if (seen.has(nameKey)) { bad.push(ln + ' (이름 중복)'); continue; }
+    seen.add(nameKey);
+    const team = fields[2] || assignTeam(list);
+    list.push({ name: fields[0], suffix: fields[1], team, no: list.length + 1 });
+  }
+  if (bad.length) { toast('형식 오류: ' + bad.slice(0, 3).join(' / ')); return; }
+  if (!list.length) { toast('명단 정보를 입력해주세요'); return; }
+  if (list.length > CONFIG.MAX_NO) { toast('최대 ' + CONFIG.MAX_NO + '명까지 등록할 수 있어요'); return; }
+  if (DATA.roster.length && !confirm('기존 명단이 새로 바뀌어요. 계속할까요?')) return;
+  DATA.roster = list; DATA.entries = []; DATA.admin = null;
+  persistDB(); renderAdmin(); toast('명단을 등록하고 이 브라우저에 저장했어요');
+}
+function genRosterOld(){
+  const names = [...new Set($('a-names').value.split('\n').map(s => s.trim()).filter(Boolean))];
+  const rawN = $('a-names').value.split('\n').map(s => s.trim()).filter(Boolean);
+  const seen = new Set(), dup = [];
+  rawN.forEach(n => { const k = norm(n); if (seen.has(k)) dup.push(n); seen.add(k); });
+  if (dup.length) { toast('동명이인/중복: ' + dup.join(', ') + ' — 홍길동A처럼 구분해주세요'); return; }
+  if (!names.length) { toast('이름을 입력해주세요'); return; }
+  if (names.length > CONFIG.MAX_NO) { toast('최대 ' + CONFIG.MAX_NO + '명까지 가능해요'); return; }
+  if ((DATA.roster.length || DATA.entries.length) && !confirm('기존 배정이 새로 바뀌어요. 계속할까요?')) return;
+  const nums = shuffle(Array.from({ length: CONFIG.MAX_NO }, (_, i) => i + 1));
+  DATA.roster = shuffle(names.slice()).map((n, i) => ({ name: n, team: CONFIG.TEAMS[i % CONFIG.TEAMS.length], no: nums[i] }));
+  drawRoster(); toast('배정 완료 — 저장을 눌러야 반영돼요');
+}
+function saveRouletteLink(){
+  const url = $('a-rl').value.trim();
+  if (url && !/^https?:\/\/[^\s]+$/i.test(url)) {
+    toast('http 또는 https 주소를 입력해주세요');
+    return;
+  }
+  const previousLinks = DATA.links;
+  DATA.links = { ...previousLinks, ROULETTE: url };
+  if (!persistDB()) {
+    DATA.links = previousLinks;
+    toast('브라우저에 링크를 저장하지 못했어요');
+    return;
+  }
+  CONFIG.ROULETTE = url;
+  toast('이 브라우저에 룰렛 링크를 저장했어요');
+}
+/* ---- 암호화(AES-GCM + PBKDF2) ---- */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const norm = s => s.normalize('NFC').replace(/\s/g, '').toLowerCase();
+async function kdf(secret, salt){
+  const base = await crypto.subtle.importKey('raw', enc.encode(secret), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function seal(secret, obj){
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await kdf(secret, salt), enc.encode(JSON.stringify(obj)));
+  return { s: b64(salt), i: b64(iv), c: b64(ct) };
+}
+async function unseal(secret, box){
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.i) }, await kdf(secret, unb64(box.s)), unb64(box.c));
+  return JSON.parse(dec.decode(pt));
+}
+const keyOf = (no, name) => Number(no) + '|' + norm(name);
+async function tagOf(key){ return b64(await crypto.subtle.digest('SHA-256', enc.encode('gn25:' + key))).slice(0, 16); }
+async function lookup(key){
+  const t = await tagOf(key), e = DATA.entries.find(x => x.t === t);
+  if (!e) return null;
+  try { return await unseal(key, e); } catch (x) { return null; }
+}
+function drawRoster(){
+  const att = load(ATTENDANCE_KEY) || [];
+  renderMarbleNames();
+  $('a-count').textContent = DATA.roster.length ? DATA.roster.filter(r => att.includes(r.no)).length + '/' + DATA.roster.length + ' 도착' : '0명';
+  if (!DATA.roster.length) { $('a-roster').innerHTML = '<div class="text-sm text-zinc-500">명단 없음 — 명단을 등록하기 전에는 참석자가 체크인할 수 없어요.</div>'; return; }
+  $('a-roster').innerHTML = CONFIG.TEAMS.map(t => {
+    const m = DATA.roster.filter(r => r.team === t);
+    return '<div class="rounded-xl bg-white/5 border border-white/10 p-3"><div class="neon font-black">' + t + '조 <span class="text-zinc-500 text-xs font-normal">' + m.length + '명</span></div><div class="flex flex-wrap gap-1.5 mt-2">' + m.map(r => '<button class="px-2 py-1 rounded-lg text-xs border ' + (att.includes(r.no) ? 'bg-amber-500 text-black border-amber-500 font-bold' : 'border-white/15 text-zinc-300') + '" onclick="toggleAtt(' + r.no + ')">' + esc(r.name) + ' · ' + r.no + '</button>').join('') + '</div></div>';
+  }).join('');
+}
+function resetCheckins(){
+  if (!confirm('이 브라우저의 체크인·도착 기록을 초기화할까요?')) return;
+  try {
+    localStorage.removeItem(ATTENDANCE_KEY);
+    localStorage.removeItem(KEY);
+  } catch (e) {
+    toast('브라우저 기록을 초기화하지 못했어요');
+    return;
+  }
+  me = null;
+  render();
+  drawRoster();
+  toast('체크인·도착 기록을 초기화했어요');
+}
+function renderMarbleNames(){
+  const arrived = load(ATTENDANCE_KEY) || [];
+  const eligibleRoster = DATA.roster.filter(person => norm(person.name) !== '박상학');
+  const labels = eligibleRoster.map(person => {
+    const name = person.name.replace(/\s+/g, '');
+    const qualifier = name.match(/\((남|여)\)$/)?.[0] || '';
+    const baseName = qualifier ? name.slice(0, -qualifier.length) : name;
+    return { no: person.no, name, shortName: Array.from(baseName).slice(-2).join('') + qualifier };
+  });
+  const counts = new Map();
+  for (const { shortName } of labels) counts.set(shortName, (counts.get(shortName) || 0) + 1);
+  const selected = $('a-marble-arrived').checked ? labels.filter(person => arrived.includes(person.no)) : labels;
+  $('a-marble-names').value = selected.map(({ name, shortName }) => counts.get(shortName) > 1 ? name : shortName).join(', ');
+}
+async function copyMarbleNames(){
+  const field = $('a-marble-names');
+  if (!field.value) { toast('추첨 대상이 없어요'); return; }
+  try {
+    await navigator.clipboard.writeText(field.value);
+    toast('추첨 명단을 복사했어요');
+  } catch (e) {
+    field.focus();
+    field.select();
+    toast('선택된 명단을 복사해주세요');
+  }
+}
+let busy = false;
+function failed(){ const n = Number(load('gn25_fail') || 0) + 1; if (n >= 5) { save('gn25_lock', Date.now() + 30000); save('gn25_fail', 0); } else save('gn25_fail', n); }
+function toggleAtt(n){ const a = load(ATTENDANCE_KEY) || []; const i = a.indexOf(n); if (i < 0) a.push(n); else a.splice(i, 1); save(ATTENDANCE_KEY, a); drawRoster(); }
+render();
+setView('mobile');
+if (/KAKAOTALK|NAVER\(inapp|FBAN|Instagram/i.test(navigator.userAgent)) {
+  const d = document.createElement('div');
+  d.className = 'text-xs text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3';
+  d.textContent = '⚠️ 앱 안 브라우저로 열린 것 같아요. 메뉴의 "다른 브라우저로 열기"로 열면 체크인 정보가 더 안정적으로 유지돼요.';
+  $('t-home').prepend(d);
+}
+
+</script>
+</body>
+</html>
