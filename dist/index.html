@@ -116,6 +116,11 @@ textarea:focus{border-color:var(--amber)}
   #mobile .tab > .glass:not(details),#admin .glass{padding-inline:1rem}
   #mobile .tab h2{font-size:1.5rem;line-height:1.25}
 }
+@media(max-height:740px){
+  #mobile{padding-top:.75rem}
+  #t-p1>img,#t-p2>img{height:clamp(120px,22vh,160px);object-fit:contain}
+  #t-p1>.btn,#t-p2>.btn{padding-block:.75rem}
+}
 </style>
 </head>
 <body>
@@ -132,8 +137,8 @@ textarea:focus{border-color:var(--amber)}
 
     <div id="checkin-box" class="glass p-5 space-y-3">
       <div class="font-bold text-lg">🎟️ 체크인</div>
-      <p class="text-sm text-zinc-400">이름을 입력하면 배정된 조를 확인할 수 있어요.</p>
-      <input id="name" placeholder="이름" aria-label="이름" maxlength="12" autocomplete="off" enterkeyhint="go">
+      <p class="text-sm text-zinc-400">이름을 입력해주세요.</p>
+      <input id="name" placeholder="이름을 입력해주세요" aria-label="이름" maxlength="12" autocomplete="off" enterkeyhint="go">
       <button class="btn w-full" onclick="doCheckin()">체크인하기</button>
       <div id="err" class="text-rose-400 text-sm hidden"></div>
     </div>
@@ -165,14 +170,14 @@ textarea:focus{border-color:var(--amber)}
   </section>
 
   <!-- 1부 -->
-  <section id="t-p1" class="tab space-y-4">
+  <section id="t-p1" class="tab space-y-3">
     <div class="text-center pt-2"><div class="text-xs tracking-[.4em] text-amber-500/80">PART 01 · TEAM BATTLE</div>
       <h2 class="text-3xl font-black neon mt-1">넌센스 그림퀴즈 방탈출</h2>
       <time datetime="17:30" class="mt-2 block text-sm font-semibold text-amber-300">오후 5:30 시작</time>
     </div>
     <img src="mg-escape-quiz-banner.png" alt="MG 넌센스 그림퀴즈 방탈출 배너" class="w-full rounded-2xl shadow-lg">
-    <div class="glass glow p-6 text-center space-y-3">
-      <div class="text-6xl">🔐</div>
+    <div class="glass glow p-5 text-center space-y-2">
+      <div class="text-5xl">🔐</div>
       <div class="text-xl font-extrabold">기발한 상상력과 팀워크를<br>시험하는 단계별 미션!</div>
       <p class="text-sm text-zinc-400">정답을 맞혀야 다음 문제가 열립니다.<br>가장 먼저 모든 관문을 통과하세요!</p>
       <p class="text-sm font-bold text-amber-300">우승조 구슬 1개씩 추가!</p>
@@ -182,15 +187,15 @@ textarea:focus{border-color:var(--amber)}
   </section>
 
   <!-- 2부 -->
-  <section id="t-p2" class="tab space-y-4">
+  <section id="t-p2" class="tab space-y-3">
     <div class="text-center pt-2">
       <div class="text-xs tracking-[.4em] text-amber-500/80">PART 02 · SOLO</div>
       <h2 class="text-3xl font-black neon mt-1">MG 스피드퀴즈</h2>
       <time datetime="17:50" class="mt-2 block text-sm font-semibold text-amber-300">오후 5:50 시작</time>
     </div>
     <img src="mg-speed-quiz-banner.png" alt="MG 스피드퀴즈" class="w-full rounded-2xl shadow-lg">
-    <div class="glass glow p-6 text-center space-y-3">
-      <div class="text-6xl">⚡</div>
+    <div class="glass glow p-5 text-center space-y-2">
+      <div class="text-5xl">⚡</div>
       <div class="text-xl font-extrabold">손가락 속도와 두뇌를<br>극한으로 시험하는 개인전!</div>
       <p class="text-sm text-zinc-400">빠르고 정확하게. 단 한 번의 터치가 순위를 가릅니다.</p>
       <p class="text-sm font-bold text-amber-300">우승자 5등까지 구슬 1개씩 추가!</p>
