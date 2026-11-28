@@ -50,6 +50,9 @@ body{background:radial-gradient(900px 500px at 15% -10%,rgba(245,158,11,.18),tra
 .scroll-x{overflow-x:auto}
 input{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);border-radius:.9rem;padding:.9rem 1rem;width:100%;color:#fff;font-size:1rem;outline:none}
 input:focus{border-color:var(--amber);box-shadow:0 0 16px rgba(245,158,11,.35)}
+#name{border-color:rgba(245,203,118,.38);border-radius:1rem;background:linear-gradient(135deg,rgba(18,18,21,.96),rgba(38,30,17,.82));padding:1rem 1rem 1rem 2.9rem;color:#fff7e5;font-weight:600;letter-spacing:.02em;box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.22);transition:border-color .2s,box-shadow .2s,background .2s}
+#name::placeholder{color:rgba(245,203,118,.62);font-weight:500}
+#name:focus{border-color:rgba(245,203,118,.88);background:linear-gradient(135deg,rgba(20,20,22,.98),rgba(43,33,17,.9));box-shadow:0 0 0 3px rgba(245,158,11,.14),0 0 22px rgba(245,158,11,.18),inset 0 1px rgba(255,255,255,.08)}
 #qr img,#qr canvas{margin:auto;border-radius:12px;background:#fff;padding:10px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
 textarea{background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.15);border-radius:.9rem;padding:.9rem 1rem;width:100%;color:#fff;font-size:.95rem;outline:none}
@@ -138,21 +141,24 @@ textarea:focus{border-color:var(--amber)}
     <div id="checkin-box" class="glass p-5 space-y-3">
       <div class="font-bold text-lg">🎟️ 체크인</div>
       <p class="text-sm text-zinc-400">이름을 입력해주세요.</p>
-      <input id="name" placeholder="이름을 입력해주세요" aria-label="이름" maxlength="12" autocomplete="off" enterkeyhint="go">
+      <div class="relative">
+        <span aria-hidden="true" class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-amber-300/80">✦</span>
+        <input id="name" placeholder="이름을 입력해주세요" aria-label="이름" maxlength="12" autocomplete="off" enterkeyhint="go">
+      </div>
       <button class="btn w-full" onclick="doCheckin()">체크인하기</button>
       <div id="err" class="text-rose-400 text-sm hidden"></div>
     </div>
 
     <div id="ticket-box" class="hidden"></div>
 
-    <details class="glass px-2 py-4">
-      <summary class="cursor-pointer px-3 font-bold">🗺️ 자리 배치도 보기</summary>
+    <section class="glass px-2 py-4">
+      <h2 class="mb-3 px-3 font-bold">🗺️ 자리 배치도</h2>
       <div id="seating-map" class="mt-3 overflow-x-auto rounded-xl" tabindex="0" role="region" aria-label="골든너겟 자리 배치도">
         <img src="golden-nugget-seating.png" alt="골든너겟 매장 배치도. 1~8조 테이블과 입구, 스크린, 자유석 위치 안내" width="2400" height="1760" class="block h-auto w-full">
       </div>
       <button type="button" class="mx-auto mt-3 block rounded-lg border border-amber-400 px-4 py-2 text-sm font-bold text-amber-300" aria-controls="seating-map" aria-pressed="false" onclick="toggleSeatingMap(this)">배치도 크게 보기</button>
       <p id="seating-map-hint" class="mt-2 hidden text-center text-xs text-zinc-300">좌우로 밀어서 배치도를 확인하세요.</p>
-    </details>
+    </section>
 
     <div class="glass p-5">
       <h2 class="mb-2 text-lg font-bold">오늘의 일정</h2>
